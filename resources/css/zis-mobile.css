@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@source '../js/Pages/Zis/**/*.jsx';
+@source '../js/Components/Zis/**/*.jsx';
+@source '../js/Layouts/ZisMobileLayout.jsx';
+
+:root {
+  --zis-bg-canvas: #081F18;
+  --zis-bg-primary: #0B2B21;
+  --zis-bg-secondary: #113B2E;
+  --zis-surface-card: #14382C;
+  --zis-surface-card-hover: #194537;
+  --zis-surface-receipt: #F7F5EE;
+  --zis-receipt-ink: #18211D;
+  --zis-gold-primary: #D4AF37;
+  --zis-gold-light: #E5C76B;
+  --zis-gold-border: rgba(212, 175, 55, 0.30);
+  --zis-gold-border-strong: rgba(212, 175, 55, 0.65);
+  --zis-text-primary: #F4F1E8;
+  --zis-text-secondary: #B8C7BF;
+  --zis-text-muted: #7F9A8E;
+  --zis-radius: 0px;
+}
+
+@theme {
+  --color-emerald-canvas: #081F18;
+  --color-emerald-deep: #0B2B21;
+  --color-emerald-mid: #113B2E;
+  --color-emerald-card: #14382C;
+  --color-emerald-card-hover: #194537;
+  --color-receipt-paper: #F7F5EE;
+  --color-receipt-ink: #18211D;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E5C76B;
+  --color-ivory: #F4F1E8;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--zis-bg-canvas);
+    color: var(--zis-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-radius: 0px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #081F18;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.65);
+}
