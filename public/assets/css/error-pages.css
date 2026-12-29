@@ -1,21 +1,24 @@
 /* ====== Design tokens ala Metronic ====== */
 :root {
-    --bg: #f5f8fa;
-    --card: #ffffff;
-    --text: #181c32;
-    --muted: #7e8299;
-    --border: #eff2f5;
-    --input-border: #e4e6ef;
-    --primary: #009ef7;
-    --primary-hover: #0095e8;
-    --primary-light: #f1faff;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --input-border: #E2E8F0;
+    --primary: #10B981;
+    --primary-hover: #059669;
+    --primary-light: #ECFDF5;
+    --accent: #F59E0B;
+    --accent-hover: #D97706;
+    --accent-light: #FFFBEB;
     --danger: #f1416c;
     --danger-light: #fff5f8;
-    --success: #50cd89;
-    --success-light: #e8fff3;
-    --warning: #ffc700;
-    --warning-light: #fff8dd;
-    --dark: #181c32;
+    --success: #10B981;
+    --success-light: #ECFDF5;
+    --warning: #F59E0B;
+    --warning-light: #FFFBEB;
+    --dark: #065F46;
     --shadow: 0 0 50px 0 rgba(82, 63, 105, 0.08);
     --radius: 0.625rem;
     --radius-sm: 0.475rem;
@@ -42,7 +45,7 @@ body {
     place-items: center;
     font-weight: 700;
     font-size: .8rem;
-    box-shadow: 0 6px 16px rgba(0, 158, 247, .35);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, .30);
     transition: transform .2s;
 }
 
@@ -77,6 +80,7 @@ body {
 /* ====== Card ====== */
 .card {
     background: var(--card);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     position: relative;
@@ -89,7 +93,7 @@ body {
     position: absolute;
     inset: 0 0 auto 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--primary), #7239ea, var(--danger));
+    background: linear-gradient(90deg, var(--primary), #34D399, var(--accent));
 }
 
 /* ====== Badge ====== */
@@ -97,8 +101,9 @@ body {
     display: inline-flex;
     align-items: center;
     gap: .45rem;
-    background: var(--danger-light);
-    color: var(--danger);
+    background: var(--accent-light);
+    color: #B45309;
+    border: 1px solid #FDE68A;
     font-weight: 600;
     font-size: .8rem;
     padding: .35rem .8rem;
@@ -109,7 +114,7 @@ body {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--danger);
+    background: var(--accent);
     display: inline-block;
 }
 
@@ -136,7 +141,7 @@ body {
 
 .btn-primary:hover {
     background: var(--primary-hover);
-    box-shadow: 0 8px 20px rgba(0, 158, 247, .3);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, .3);
     transform: translateY(-1px);
 }
 
@@ -151,13 +156,16 @@ body {
 }
 
 .btn-danger-light {
-    background: var(--danger-light);
-    color: var(--danger);
+    background: var(--accent-light);
+    color: #B45309;
+    border: 1px solid #FDE68A;
 }
 
 .btn-danger-light:hover {
-    background: var(--danger);
-    color: #fff;
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, .28);
 }
 
 /* ====== Divider ====== */
@@ -217,8 +225,8 @@ body {
 }
 
 .sym-danger {
-    background: var(--danger-light);
-    color: var(--danger);
+    background: var(--accent-light);
+    color: var(--accent);
 }
 
 .sym-success {
@@ -228,7 +236,7 @@ body {
 
 .sym-warning {
     background: var(--warning-light);
-    color: #d9a900;
+    color: #D97706;
 }
 
 /* ====== Illustration ====== */
@@ -319,7 +327,7 @@ body {
 
 .form-control:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(0, 158, 247, .15);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, .15);
 }
 
 .chip {

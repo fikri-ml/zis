@@ -7,3 +7,117 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Light Theme Palette Overrides (Metronic & Bootstrap 5.3) */
+:root,
+[data-bs-theme="light"] {
+    /* Semantic Theme Tokens */
+    --theme-primary: #10B981;
+    --theme-primary-soft: #ECFDF5;
+    --theme-cta-accent: #F59E0B;
+    --theme-body-bg: #F8FAFC;
+    --theme-surface: #FFFFFF;
+    --theme-border: #E2E8F0;
+    --theme-footer-bg: #065F46;
+    --theme-text-main: #1E293B;
+
+    /* Primary Color */
+    --bs-primary: #10B981;
+    --bs-primary-rgb: 16, 185, 129;
+    --bs-primary-active: #059669;
+    --bs-primary-light: #ECFDF5;
+    --bs-primary-bg-subtle: #ECFDF5;
+    --bs-primary-border-subtle: #A7F3D0;
+    --bs-primary-text-emphasis: #065F46;
+    --bs-primary-clarity: rgba(16, 185, 129, 0.2);
+    --bs-primary-inverse: #FFFFFF;
+    --bs-text-primary: #10B981;
+    --bs-link-color: #10B981;
+    --bs-link-color-rgb: 16, 185, 129;
+    --bs-link-hover-color: #059669;
+    --bs-link-hover-color-rgb: 5, 150, 105;
+    --bs-focus-ring-color: rgba(16, 185, 129, 0.25);
+
+    /* CTA / Donasi Accent (mapped to warning) */
+    --bs-warning: #F59E0B;
+    --bs-warning-rgb: 245, 158, 11;
+    --bs-warning-active: #D97706;
+    --bs-warning-light: #FFFBEB;
+    --bs-warning-bg-subtle: #FEF3C7;
+    --bs-warning-border-subtle: #FDE68A;
+    --bs-warning-text-emphasis: #92400E;
+    --bs-warning-clarity: rgba(245, 158, 11, 0.2);
+    --bs-warning-inverse: #FFFFFF;
+    --bs-text-warning: #F59E0B;
+
+    /* Body, Surface, Navbar, Sidebar & Footer */
+    --bs-body-bg: #F8FAFC;
+    --bs-body-bg-rgb: 248, 250, 252;
+    --bs-app-bg-color: #F8FAFC;
+    --bs-app-blank-bg-color: #F8FAFC;
+    --bs-app-header-base-bg-color: #FFFFFF;
+    --bs-app-header-base-border-bottom: 1px solid #E2E8F0;
+    --bs-app-toolbar-base-bg-color: #FFFFFF;
+    --bs-app-sidebar-base-bg-color: #FFFFFF;
+    --bs-app-sidebar-base-border-end: 1px solid #E2E8F0;
+    --bs-app-sidebar-minimize-bg-color: #FFFFFF;
+    --bs-app-aside-base-bg-color: #FFFFFF;
+    --bs-app-footer-bg-color: #065F46;
+    --bs-card-bg: #FFFFFF;
+    --bs-card-cap-bg: #FFFFFF;
+    --bs-dropdown-bg: #FFFFFF;
+    --bs-menu-dropdown-bg-color: #FFFFFF;
+    --bs-drawer-bg-color: #FFFFFF;
+    --bs-input-bg: #FFFFFF;
+
+    /* Border Halus */
+    --bs-border-color: #E2E8F0;
+    --bs-border-dashed-color: #E2E8F0;
+    --bs-card-border-color: #E2E8F0;
+    --bs-root-card-border-color: #E2E8F0;
+
+    /* Teks Utama */
+    --bs-body-color: #1E293B;
+    --bs-body-color-rgb: 30, 41, 59;
+    --bs-heading-color: #1E293B;
+    --bs-gray-800: #1E293B;
+    --bs-gray-800-rgb: 30, 41, 59;
+    --bs-gray-900: #1E293B;
+    --bs-gray-900-rgb: 30, 41, 59;
+    --bs-text-gray-800: #1E293B;
+    --bs-text-gray-900: #1E293B;
+
+    /* Interactive / Menu / Component States */
+    --bs-component-active-color: #FFFFFF;
+    --bs-component-active-bg: #10B981;
+    --bs-component-hover-color: #10B981;
+    --bs-component-hover-bg: #ECFDF5;
+    --bs-component-checked-color: #FFFFFF;
+    --bs-component-checked-bg: #10B981;
+    --bs-menu-link-color-hover: #10B981;
+    --bs-menu-link-color-show: #10B981;
+    --bs-menu-link-color-here: #10B981;
+    --bs-menu-link-color-active: #10B981;
+    --bs-menu-link-bg-color-hover: #ECFDF5;
+    --bs-menu-link-bg-color-show: #ECFDF5;
+    --bs-menu-link-bg-color-here: #ECFDF5;
+    --bs-menu-link-bg-color-active: #ECFDF5;
+    --bs-ribbon-label-bg: #10B981;
+    --bs-ribbon-label-border-color: #059669;
+}
+
+[data-bs-theme="light"] .card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+}
+
+[data-bs-theme="light"] .app-footer,
+[data-bs-theme="light"] #kt_app_footer {
+    background-color: #065F46;
+    color: #ECFDF5;
+}
+
+[data-bs-theme="light"] .app-footer a,
+[data-bs-theme="light"] #kt_app_footer a {
+    color: #D1FAE5;
+}

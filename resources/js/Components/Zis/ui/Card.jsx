@@ -10,9 +10,9 @@ export function Card({
   return (
     <div
       className={[
-        'rounded-none bg-[#14382C] border transition-colors duration-150',
-        accent ? 'border-[#D4AF37]/70' : 'border-[#D4AF37]/30',
-        interactive ? 'cursor-pointer hover:bg-[#194537] hover:border-[#D4AF37]/60' : '',
+        'rounded-2xl bg-[#FFFFFF] border shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-colors duration-150',
+        accent ? 'border-[#E5D3A3]' : 'border-[#E2E8F0]',
+        interactive ? 'cursor-pointer hover:bg-[#FFFDF7] hover:border-[#D4AF37]' : '',
         className,
       ]
         .filter(Boolean)

@@ -2,9 +2,9 @@ import React from 'react';
 
 export function MobileFrameShell({ header, children, bottomNav }) {
   return (
-    <div className="min-h-dvh w-full bg-[#081F18] text-[#F4F1E8]">
-      <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-[#0B2B21] sm:border-x sm:border-[#D4AF37]/35">
-        <header className="sticky top-0 z-30 border-b border-[#D4AF37]/35 bg-[#113B2E]">
+    <div className="min-h-dvh w-full bg-[#EEF2F6] text-[#0F172A]">
+      <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-[#F8FAFC] sm:border-x sm:border-[#E2E8F0] sm:shadow-xl">
+        <header className="sticky top-0 z-30 bg-gradient-to-r from-[#065F46] to-[#047857] text-[#FFFFFF] shadow-sm">
           {header}
         </header>
 

@@ -6,7 +6,7 @@ export function Input({ label, hint, id, className = '', ...props }) {
       {label && (
         <label
           htmlFor={id}
-          className="block text-[11px] font-medium uppercase tracking-[0.08em] text-[#B8C7BF]"
+          className="block text-xs font-semibold text-[#334155]"
         >
           {label}
         </label>
@@ -14,14 +14,14 @@ export function Input({ label, hint, id, className = '', ...props }) {
       <input
         id={id}
         className={[
-          'w-full rounded-none bg-[#113B2E] border border-[#D4AF37]/35 px-3 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#7F9A8E] focus:outline-none focus:border-[#E5C76B] transition-colors',
+          'w-full rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 transition-colors',
           className,
         ]
           .filter(Boolean)
           .join(' ')}
         {...props}
       />
-      {hint && <p className="text-[11px] text-[#7F9A8E]">{hint}</p>}
+      {hint && <p className="text-[11px] text-[#64748B]">{hint}</p>}
     </div>
   );
 }
