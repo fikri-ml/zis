@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Head, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import {
   Coins,
   HandHeart,
@@ -208,11 +208,11 @@ export default function HomeScreen({
 
         {/* Tombol Aksi Cepat */}
         <div className="grid grid-cols-2 gap-2.5">
-          <Button variant="gold" fullWidth onClick={() => router.visit('/zis/input')}>
+          <Button variant="gold" fullWidth onClick={() => router.visit('/input')}>
             <PenSquare className="h-4 w-4" />
             <span>Input ZIS</span>
           </Button>
-          <Button variant="outline" fullWidth onClick={() => router.visit('/zis/riwayat')}>
+          <Button variant="outline" fullWidth onClick={() => router.visit('/riwayat')}>
             <History className="h-4 w-4" />
             <span>Riwayat ({summary?.txCount ?? transactions.length})</span>
           </Button>
@@ -224,13 +224,12 @@ export default function HomeScreen({
             <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#B8C7BF]">
               Transaksi Terbaru
             </h2>
-            <button
-              type="button"
-              onClick={() => router.visit('/zis/riwayat')}
+            <Link
+              href="/riwayat"
               className="text-xs font-medium text-[#E5C76B] hover:underline cursor-pointer"
             >
               Lihat Semua
-            </button>
+            </Link>
           </div>
 
           <div className="space-y-2">

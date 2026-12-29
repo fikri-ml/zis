@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { ChevronDown, Printer } from 'lucide-react';
 import { MasjidSwitcherModal } from './MasjidSwitcherModal';
 
@@ -41,9 +41,8 @@ export function MasjidSwitcher({
             </p>
           </button>
 
-          <button
-            type="button"
-            onClick={() => router.visit('/zis/pengaturan')}
+          <Link
+            href="/pengaturan"
             title={`Printer ${activeMasjid?.printer?.deviceName}: ${
               isConnected ? 'Terhubung' : 'Terputus'
             }`}
@@ -63,7 +62,7 @@ export function MasjidSwitcher({
             />
             <Printer className="h-3.5 w-3.5" />
             <span>{isConnected ? 'Terhubung' : 'Terputus'}</span>
-          </button>
+          </Link>
         </div>
       ) : (
         <button

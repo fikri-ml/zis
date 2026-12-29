@@ -1,12 +1,12 @@
 import React from 'react';
-import { router } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { History, Home, PenSquare, Settings } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { id: 'beranda', label: 'Beranda', href: '/zis/beranda', Icon: Home },
-  { id: 'input', label: 'Input ZIS', href: '/zis/input', Icon: PenSquare },
-  { id: 'riwayat', label: 'Riwayat', href: '/zis/riwayat', Icon: History },
-  { id: 'pengaturan', label: 'Pengaturan', href: '/zis/pengaturan', Icon: Settings },
+  { id: 'beranda', label: 'Beranda', href: '/', Icon: Home },
+  { id: 'input', label: 'Input ZIS', href: '/input', Icon: PenSquare },
+  { id: 'riwayat', label: 'Riwayat', href: '/riwayat', Icon: History },
+  { id: 'pengaturan', label: 'Pengaturan', href: '/pengaturan', Icon: Settings },
 ];
 
 export function BottomNav({ activeTab }) {
@@ -18,10 +18,9 @@ export function BottomNav({ activeTab }) {
       {NAV_ITEMS.map(({ id, label, href, Icon }) => {
         const isActive = activeTab === id;
         return (
-          <button
+          <Link
             key={id}
-            type="button"
-            onClick={() => router.visit(href)}
+            href={href}
             className={[
               'relative rounded-none flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-[11px] transition-colors cursor-pointer border-r last:border-r-0 border-[#D4AF37]/15',
               isActive
@@ -37,7 +36,7 @@ export function BottomNav({ activeTab }) {
             )}
             <Icon className="h-4 w-4" strokeWidth={isActive ? 2.2 : 1.75} />
             <span>{label}</span>
-          </button>
+          </Link>
         );
       })}
     </nav>

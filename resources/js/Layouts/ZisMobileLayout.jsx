@@ -1,5 +1,5 @@
 import React from 'react';
-import { router } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ChevronLeft } from 'lucide-react';
 import { BottomNav } from '../Components/Zis/layout/BottomNav';
 import { MobileFrameShell } from '../Components/Zis/layout/MobileFrameShell';
@@ -32,14 +32,13 @@ export function ZisMobileLayout({
     ) : (
       <div className="px-4 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <button
-            type="button"
-            onClick={() => router.visit('/zis/beranda')}
+          <Link
+            href="/"
             aria-label="Kembali ke Beranda"
             className="rounded-none border border-[#D4AF37]/30 bg-[#0B2B21] p-1.5 text-[#E5C76B] hover:border-[#E5C76B] cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
-          </button>
+          </Link>
           <div className="min-w-0">
             <h1 className="truncate text-sm font-semibold tracking-wide text-[#F4F1E8]">
               {TAB_TITLES[activeTab]}

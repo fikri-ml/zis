@@ -76,7 +76,7 @@ class ZisMobileController extends Controller
         ];
     }
 
-    public function publicHome(Request $request): InertiaResponse
+    private function resolvePublicMasjidContext(Request $request): array
     {
         $user = $request->user();
         $masjids = collect();
@@ -101,30 +101,22 @@ class ZisMobileController extends Controller
             $sessionMasjidId = $request->session()->get('active_masjid_id');
             $activeMasjid = ($sessionMasjidId ? $masjids->firstWhere('id', $sessionMasjidId) : null)
                 ?? $masjids->first();
-
-            $recent = ZisTransaction::forMasjid($activeMasjid->id)
-                ->latest()
-                ->limit(3)
-                ->get()
-                ->map(fn (ZisTransaction $tx) => $tx->toFrontendArray())
-                ->values()
-                ->all();
-
             $masjidData = $activeMasjid->toFrontendArray();
 
-            return Inertia::render('Zis/HomeScreen', [
-                'masjid' => $masjidData,
-                'masjids' => $masjids->map(fn (Masjid $m) => $m->toFrontendArray())->values()->all(),
-                'summary' => $this->buildSummary($activeMasjid),
-                'transactions' => $recent,
-                'rates' => [
-                    'fitrahUangPerJiwa' => (int) $activeMasjid->fitrah_uang_per_jiwa,
-                    'fitrahBerasKgPerJiwa' => (float) $activeMasjid->fitrah_beras_kg_per_jiwa,
-                    'fidyahPerHari' => (int) $activeMasjid->fidyah_per_hari,
-                    'receiptConfig' => $masjidData['receiptConfig'],
+            return [
+                'activeMasjid' => $activeMasjid,
+                'props' => [
+                    'masjid' => $masjidData,
+                    'masjids' => $masjids->map(fn (Masjid $m) => $m->toFrontendArray())->values()->all(),
+                    'rates' => [
+                        'fitrahUangPerJiwa' => (int) $activeMasjid->fitrah_uang_per_jiwa,
+                        'fitrahBerasKgPerJiwa' => (float) $activeMasjid->fitrah_beras_kg_per_jiwa,
+                        'fidyahPerHari' => (int) $activeMasjid->fidyah_per_hari,
+                        'receiptConfig' => $masjidData['receiptConfig'],
+                    ],
+                    'printerConfig' => $masjidData['printer'],
                 ],
-                'printerConfig' => $masjidData['printer'],
-            ]);
+            ];
         }
 
         $fallbackMasjid = [
@@ -162,9 +154,47 @@ class ZisMobileController extends Controller
             ],
         ];
 
+        return [
+            'activeMasjid' => null,
+            'props' => [
+                'masjid' => $fallbackMasjid,
+                'masjids' => [$fallbackMasjid],
+                'rates' => [
+                    'fitrahUangPerJiwa' => 45000,
+                    'fitrahBerasKgPerJiwa' => 2.5,
+                    'fidyahPerHari' => 45000,
+                    'receiptConfig' => $fallbackMasjid['receiptConfig'],
+                ],
+                'printerConfig' => $fallbackMasjid['printer'],
+            ],
+        ];
+    }
+
+    public function publicHome(Request $request): InertiaResponse
+    {
+        $context = $this->resolvePublicMasjidContext($request);
+        $activeMasjid = $context['activeMasjid'];
+
+        if ($activeMasjid) {
+            $recent = ZisTransaction::forMasjid($activeMasjid->id)
+                ->latest()
+                ->limit(3)
+                ->get()
+                ->map(fn (ZisTransaction $tx) => $tx->toFrontendArray())
+                ->values()
+                ->all();
+
+            return Inertia::render('Zis/HomeScreen', [
+                ...$context['props'],
+                'summary' => $this->buildSummary($activeMasjid),
+                'transactions' => $recent,
+            ]);
+        }
+
+        $fallbackMasjid = $context['props']['masjid'];
+
         return Inertia::render('Zis/HomeScreen', [
-            'masjid' => $fallbackMasjid,
-            'masjids' => [$fallbackMasjid],
+            ...$context['props'],
             'summary' => [
                 'fitrahUang' => 0,
                 'fitrahJiwa' => 0,
@@ -174,13 +204,65 @@ class ZisMobileController extends Controller
                 'mustahikTarget' => $fallbackMasjid['mustahikTarget'],
             ],
             'transactions' => [],
-            'rates' => [
-                'fitrahUangPerJiwa' => 45000,
-                'fitrahBerasKgPerJiwa' => 2.5,
-                'fidyahPerHari' => 45000,
-                'receiptConfig' => $fallbackMasjid['receiptConfig'],
+        ]);
+    }
+
+    public function publicInput(Request $request): InertiaResponse
+    {
+        $context = $this->resolvePublicMasjidContext($request);
+
+        return Inertia::render('Zis/QuickZisFormScreen', [
+            ...$context['props'],
+        ]);
+    }
+
+    public function publicReceipts(Request $request): InertiaResponse
+    {
+        $context = $this->resolvePublicMasjidContext($request);
+        $activeMasjid = $context['activeMasjid'];
+        $query = trim((string) $request->query('q', ''));
+        $category = trim((string) $request->query('category', 'all'));
+
+        $transactions = [];
+
+        if ($activeMasjid) {
+            $txQuery = ZisTransaction::forMasjid($activeMasjid->id)->latest();
+
+            if ($category !== '' && $category !== 'all') {
+                $txQuery->where('category', $category);
+            }
+
+            if ($query !== '') {
+                $txQuery->where(function ($q) use ($query) {
+                    $q->where('muzakki_name', 'like', "%{$query}%")
+                        ->orWhere('receipt_no', 'like', "%{$query}%");
+                });
+            }
+
+            $transactions = $txQuery
+                ->limit(100)
+                ->get()
+                ->map(fn (ZisTransaction $tx) => $tx->toFrontendArray())
+                ->values()
+                ->all();
+        }
+
+        return Inertia::render('Zis/ReceiptScreen', [
+            ...$context['props'],
+            'transactions' => $transactions,
+            'filters' => [
+                'q' => $query,
+                'category' => $category ?: 'all',
             ],
-            'printerConfig' => $fallbackMasjid['printer'],
+        ]);
+    }
+
+    public function publicSettings(Request $request): InertiaResponse
+    {
+        $context = $this->resolvePublicMasjidContext($request);
+
+        return Inertia::render('Zis/SettingsScreen', [
+            ...$context['props'],
         ]);
     }
 

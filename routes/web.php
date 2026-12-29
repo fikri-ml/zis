@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', [ZisMobileController::class, 'publicHome'])->name('home');
+Route::get('/input', [ZisMobileController::class, 'publicInput'])->name('zis.public.input');
+Route::get('/riwayat', [ZisMobileController::class, 'publicReceipts'])->name('zis.public.riwayat');
+Route::get('/pengaturan', [ZisMobileController::class, 'publicSettings'])->name('zis.public.pengaturan');
 
 Route::prefix('dns-admin')->middleware('auth')->group(function () {
     Route::get('/', function () {

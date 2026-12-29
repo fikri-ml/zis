@@ -22,7 +22,7 @@ class HandleInertiaRequests extends Middleware
      */
     public function rootView(Request $request): string
     {
-        if ($request->is('/', 'zis', 'zis/*')) {
+        if ($request->is('/', 'input', 'riwayat', 'pengaturan', 'zis', 'zis/*')) {
             return 'zis-mobile';
         }
 
