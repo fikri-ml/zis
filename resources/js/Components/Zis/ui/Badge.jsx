@@ -1,10 +1,10 @@
 import React from 'react';
 
 const BADGE_CLASSES = {
-  gold: 'bg-[#D4AF37]/15 text-[#E5C76B] border-[#D4AF37]/60',
-  emerald: 'bg-[#194537] text-[#B8C7BF] border-[#3E7B64]',
-  muted: 'bg-[#113B2E] text-[#7F9A8E] border-[#D4AF37]/20',
-  danger: 'bg-[#3D1D1D] text-[#F2B8B5] border-[#B44C4C]/60',
+  gold: 'bg-[#FDF6E3] text-[#8C6812] border-[#DFC98E]',
+  emerald: 'bg-[#E8F3EE] text-[#0F4C3A] border-[#0F4C3A]/30',
+  muted: 'bg-[#F1EFE7] text-[#5C7067] border-[#D9D4C5]',
+  danger: 'bg-[#FDF0F0] text-[#A8322E] border-[#E6B3B1]',
 };
 
 export function Badge({ children, variant = 'gold', className = '' }) {

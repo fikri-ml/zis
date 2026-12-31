@@ -7,8 +7,8 @@ import { MasjidSwitcher } from '../Components/Zis/masjid/MasjidSwitcher';
 
 const TAB_TITLES = {
   beranda: 'Beranda Amil',
-  input: 'Form Input ZIS Ramadhan',
-  riwayat: 'Riwayat & Struk Transaksi',
+  input: 'Input ZIS Ramadhan',
+  riwayat: 'Struk Digital & Cetak',
   pengaturan: 'Pengaturan Masjid & Printer',
 };
 
@@ -22,28 +22,37 @@ export function ZisMobileLayout({
 }) {
   const headerContent =
     activeTab === 'beranda' ? (
-      <MasjidSwitcher
-        masjids={masjids}
-        activeMasjid={masjid}
-        variant="header"
-        open={switcherOpen}
-        onOpenChange={onSwitcherOpenChange}
-      />
+      <div className="px-4 py-3 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="truncate text-sm font-semibold tracking-wide text-white">
+            Beranda Amil - {masjid?.name ?? 'Posko ZIS'}
+          </h1>
+          <p className="truncate text-[11px] text-[#D4E7DF]">
+            {masjid?.poskoLabel ?? 'Ramadhan 1447H - Posko ZIS'}
+          </p>
+        </div>
+        <Link
+          href="/pengaturan"
+          className="shrink-0 rounded-none border border-white/25 bg-[#0B3D2E] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-white/15"
+        >
+          {masjid?.code ?? 'ZIS'}
+        </Link>
+      </div>
     ) : (
       <div className="px-4 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <Link
             href="/"
             aria-label="Kembali ke Beranda"
-            className="rounded-none border border-[#D4AF37]/30 bg-[#0B2B21] p-1.5 text-[#E5C76B] hover:border-[#E5C76B] cursor-pointer"
+            className="rounded-none border border-white/25 bg-[#0B3D2E] p-1.5 text-white hover:bg-white/15 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </Link>
           <div className="min-w-0">
-            <h1 className="truncate text-sm font-semibold tracking-wide text-[#F4F1E8]">
+            <h1 className="truncate text-sm font-semibold tracking-wide text-white">
               {TAB_TITLES[activeTab]}
             </h1>
-            <p className="truncate text-[11px] text-[#B8C7BF]">{masjid?.name}</p>
+            <p className="truncate text-[11px] text-[#D4E7DF]">{masjid?.name}</p>
           </div>
         </div>
 
@@ -60,7 +69,7 @@ export function ZisMobileLayout({
   return (
     <MobileFrameShell
       header={headerContent}
-      bottomNav={<BottomNav activeTab={activeTab} />}
+      bottomNav={<BottomNav activeTab={activeTab} printer={masjid?.printer} />}
     >
       {children}
     </MobileFrameShell>

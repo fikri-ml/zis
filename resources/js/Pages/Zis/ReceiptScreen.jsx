@@ -76,11 +76,20 @@ export default function ReceiptScreen({
       <Head title={`Riwayat & Struk — ${masjid?.name ?? 'Posko ZIS'}`} />
 
       <div className="space-y-3.5">
-        <div className="rounded-none border border-[#D4AF37]/30 bg-[#113B2E] px-3 py-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
-          <span className="text-[#B8C7BF]">
-            <strong className="text-[#F4F1E8]">{filtered.length}</strong> transaksi
+        <div className="border-l-4 border-[#0F4C3A] pl-3 py-0.5">
+          <h2 className="text-sm font-bold tracking-wide text-[#12261E]">
+            Riwayat Transaksi - Cetak Struk
+          </h2>
+          <p className="text-[11px] text-[#4B6359]">
+            Preview struk digital 58mm, cetak Bluetooth thermal, atau kirim WhatsApp
+          </p>
+        </div>
+
+        <div className="rounded-none border border-[#DFC98E] bg-[#FDFBF5] px-3 py-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
+          <span className="text-[#4B6359]">
+            <strong className="text-[#12261E]">{filtered.length}</strong> transaksi
           </span>
-          <span className="font-mono font-medium text-[#E5C76B]">
+          <span className="font-mono font-semibold text-[#0F4C3A]">
             {formatRupiah(filteredTotals.totalUang)}
             {filteredTotals.totalBerasKg > 0
               ? ` · ${formatKg(filteredTotals.totalBerasKg)}`
@@ -89,7 +98,7 @@ export default function ReceiptScreen({
         </div>
 
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#7F9A8E]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6F857B]" />
           <Input
             aria-label="Cari transaksi"
             placeholder="Cari nama muzakki atau nomor struk..."
@@ -99,7 +108,7 @@ export default function ReceiptScreen({
           />
         </div>
 
-        <div className="grid grid-cols-3 border-t border-l border-[#D4AF37]/30 bg-[#113B2E]">
+        <div className="grid grid-cols-3 border-t border-l border-[#DFC98E] bg-white">
           {FILTER_OPTIONS.map((opt) => {
             const active = categoryFilter === opt.id;
             return (
@@ -108,10 +117,10 @@ export default function ReceiptScreen({
                 type="button"
                 onClick={() => setCategoryFilter(opt.id)}
                 className={[
-                  'rounded-none py-2 px-1 text-[11px] font-medium border-r border-b border-[#D4AF37]/25 transition-colors cursor-pointer truncate',
+                  'rounded-none py-2 px-1 text-[11px] font-medium border-r border-b border-[#DFC98E] transition-colors cursor-pointer truncate',
                   active
-                    ? 'bg-[#D4AF37] text-[#0B2B21] font-semibold'
-                    : 'text-[#B8C7BF] hover:bg-[#14382C]',
+                    ? 'bg-[#0F4C3A] text-white font-semibold'
+                    : 'text-[#4B6359] hover:bg-[#FDFBF5]',
                 ].join(' ')}
               >
                 {opt.label}
@@ -120,24 +129,33 @@ export default function ReceiptScreen({
           })}
         </div>
 
+        {filtered.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4B6359]">
+              Preview Struk Digital 58mm
+            </p>
+            <ThermalReceipt58mm masjid={masjid} transaction={filtered[0]} />
+          </div>
+        )}
+
         <div className="space-y-2.5">
           {filtered.length === 0 ? (
             <Card className="p-6 text-center">
-              <p className="text-sm text-[#B8C7BF]">Belum ada transaksi yang cocok.</p>
-              <p className="mt-1 text-xs text-[#7F9A8E]">
+              <p className="text-sm text-[#4B6359]">Belum ada transaksi yang cocok.</p>
+              <p className="mt-1 text-xs text-[#6F857B]">
                 Ubah kata kunci pencarian atau pilih kategori lain.
               </p>
             </Card>
           ) : (
             filtered.map((tx) => (
-              <Card key={tx.id} className="overflow-hidden">
+              <Card key={tx.id} className="overflow-hidden bg-white">
                 <div className="p-3.5 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#F4F1E8]">
+                      <p className="truncate text-sm font-semibold text-[#12261E]">
                         {tx.muzakkiName}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#B8C7BF]">
+                      <p className="mt-0.5 text-[11px] text-[#4B6359]">
                         {getCategoryLabel(tx.category)}
                         {tx.jiwaCount > 0 ? ` · ${tx.jiwaCount} Jiwa` : ''}
                       </p>
@@ -149,11 +167,11 @@ export default function ReceiptScreen({
                   </div>
 
                   <div className="flex items-center justify-between text-xs tabular-nums pt-1">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#7F9A8E]">
-                      <ReceiptText className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#6F857B]">
+                      <ReceiptText className="h-3.5 w-3.5 text-[#8C6812]" />
                       {tx.receiptNo} · {formatShortDate(tx.createdAt)}
                     </span>
-                    <span className="font-semibold text-[#E5C76B]">
+                    <span className="font-bold text-[#0F4C3A]">
                       {tx.totalUang > 0
                         ? formatRupiah(tx.totalUang)
                         : formatKg(tx.zakatBerasKg)}
@@ -161,13 +179,13 @@ export default function ReceiptScreen({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 border-t border-[#D4AF37]/25 divide-x divide-[#D4AF37]/25 bg-[#113B2E]">
+                <div className="grid grid-cols-2 border-t border-[#DFC98E] divide-x divide-[#DFC98E] bg-[#FDFBF5]">
                   <button
                     type="button"
                     onClick={() => handleOpenReceipt(tx, { isReprint: false })}
-                    className="rounded-none py-2 px-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#F4F1E8] hover:bg-[#194537] cursor-pointer transition-colors"
+                    className="rounded-none py-2 px-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#12261E] hover:bg-[#F5EFE0] cursor-pointer transition-colors"
                   >
-                    <ReceiptText className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <ReceiptText className="h-3.5 w-3.5 text-[#8C6812]" />
                     <span>Lihat Struk</span>
                   </button>
                   <button
@@ -175,7 +193,7 @@ export default function ReceiptScreen({
                     onClick={() =>
                       handleOpenReceipt(tx, { isReprint: true, autoPrint: true })
                     }
-                    className="rounded-none py-2 px-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#E5C76B] hover:bg-[#194537] cursor-pointer transition-colors"
+                    className="rounded-none py-2 px-3 inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#0F4C3A] hover:bg-[#E8F3EE] cursor-pointer transition-colors"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     <span>Cetak Ulang</span>

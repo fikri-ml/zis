@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Head, router, usePage } from '@inertiajs/react';
-import { Minus, Plus, Printer } from 'lucide-react';
+import { BookOpen, Minus, Plus, Printer } from 'lucide-react';
 import { ZisMobileLayout } from '../../Layouts/ZisMobileLayout';
 import { ThermalReceipt58mm } from '../../Components/Zis/receipt/ThermalReceipt58mm';
 import { Badge } from '../../Components/Zis/ui/Badge';
@@ -38,6 +38,7 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
   const [submitting, setSubmitting] = useState(false);
   const [clientError, setClientError] = useState(null);
   const [receiptModalTx, setReceiptModalTx] = useState(null);
+  const [prayerModalOpen, setPrayerModalOpen] = useState(false);
 
   useEffect(() => {
     if (flash?.lastTransaction) {
@@ -145,6 +146,15 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
       <Head title={`Input ZIS — ${masjid?.name ?? 'Posko ZIS'}`} />
 
       <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+        <div className="border-l-4 border-[#0F4C3A] pl-3 py-0.5">
+          <h2 className="text-sm font-bold tracking-wide text-[#12261E]">
+            Input Zakat Fitrah &amp; ZIS
+          </h2>
+          <p className="text-[11px] text-[#4B6359]">
+            Tarif aktif: {formatRupiah(uangPerJiwa)} / jiwa · {formatKg(berasPerJiwa)} / jiwa
+          </p>
+        </div>
+
         <Card className="p-4 space-y-3">
           <Input
             id="muzakki-name"
@@ -160,7 +170,7 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
 
           <Input
             id="muzakki-phone"
-            label="No. HP / WhatsApp"
+            label="No. Telepon"
             type="tel"
             placeholder="0812-3456-7890"
             value={phone}
@@ -168,40 +178,25 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
           />
         </Card>
 
-        <Card className="p-4 space-y-2.5">
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#B8C7BF]">
+        <Card className="p-4 space-y-2">
+          <label
+            htmlFor="zis-category"
+            className="block text-[11px] font-medium uppercase tracking-[0.08em] text-[#4B6359]"
+          >
             Jenis ZIS
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            {ZIS_CATEGORY_OPTIONS.map((opt, index) => {
-              const active = category === opt.id;
-              const isLastOdd = index === ZIS_CATEGORY_OPTIONS.length - 1;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => handleSelectCategory(opt.id)}
-                  className={[
-                    'rounded-none border px-3 py-2 text-left transition-colors cursor-pointer',
-                    isLastOdd ? 'col-span-2' : '',
-                    active
-                      ? 'bg-[#D4AF37] text-[#0B2B21] border-[#E5C76B]'
-                      : 'bg-[#113B2E] text-[#F4F1E8] border-[#D4AF37]/30 hover:bg-[#194537] hover:border-[#D4AF37]/60',
-                  ].join(' ')}
-                >
-                  <p className="text-xs font-semibold">{opt.label}</p>
-                  <p
-                    className={[
-                      'text-[10px] mt-0.5',
-                      active ? 'text-[#0B2B21]/80 font-medium' : 'text-[#7F9A8E]',
-                    ].join(' ')}
-                  >
-                    {opt.shortHint}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
+          </label>
+          <select
+            id="zis-category"
+            value={category}
+            onChange={(e) => handleSelectCategory(e.target.value)}
+            className="w-full rounded-none bg-white border border-[#C8B98E] px-3 py-2.5 text-sm font-medium text-[#12261E] focus:outline-none focus:border-[#0F4C3A] transition-colors"
+          >
+            {ZIS_CATEGORY_OPTIONS.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.label} — {opt.shortHint}
+              </option>
+            ))}
+          </select>
         </Card>
 
         <Card className="p-4 space-y-3.5">
@@ -209,17 +204,17 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
             <div className="space-y-2.5">
               <label
                 htmlFor="jiwa-count"
-                className="block text-[11px] font-medium uppercase tracking-[0.08em] text-[#B8C7BF]"
+                className="block text-[11px] font-medium uppercase tracking-[0.08em] text-[#4B6359]"
               >
                 Jumlah Jiwa
               </label>
 
-              <div className="grid grid-cols-[44px_1fr_44px] border border-[#D4AF37]/40 bg-[#113B2E]">
+              <div className="grid grid-cols-[44px_1fr_44px] border border-[#C8B98E] bg-white">
                 <button
                   type="button"
                   aria-label="Kurangi jumlah jiwa"
                   onClick={() => setJiwaCount((v) => Math.max(1, v - 1))}
-                  className="rounded-none flex items-center justify-center border-r border-[#D4AF37]/30 text-[#E5C76B] hover:bg-[#194537] cursor-pointer"
+                  className="rounded-none flex items-center justify-center border-r border-[#DFC98E] text-[#0F4C3A] hover:bg-[#E8F3EE] cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -230,13 +225,13 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
                   max={50}
                   value={jiwaCount}
                   onChange={(e) => setJiwaCount(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-full rounded-none bg-transparent py-2 text-center font-mono text-base font-semibold text-[#F4F1E8] tabular-nums focus:outline-none"
+                  className="w-full rounded-none bg-transparent py-2 text-center font-mono text-base font-semibold text-[#12261E] tabular-nums focus:outline-none"
                 />
                 <button
                   type="button"
                   aria-label="Tambah jumlah jiwa"
                   onClick={() => setJiwaCount((v) => Math.min(50, v + 1))}
-                  className="rounded-none flex items-center justify-center border-l border-[#D4AF37]/30 text-[#E5C76B] hover:bg-[#194537] cursor-pointer"
+                  className="rounded-none flex items-center justify-center border-l border-[#DFC98E] text-[#0F4C3A] hover:bg-[#E8F3EE] cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -251,8 +246,8 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
                     className={[
                       'rounded-none border py-1.5 text-xs font-mono tabular-nums cursor-pointer transition-colors',
                       jiwaCount === preset
-                        ? 'bg-[#D4AF37]/20 border-[#E5C76B] text-[#E5C76B] font-semibold'
-                        : 'bg-[#0B2B21] border-[#D4AF37]/25 text-[#B8C7BF] hover:border-[#D4AF37]/60',
+                        ? 'bg-[#0F4C3A] border-[#0F4C3A] text-white font-semibold'
+                        : 'bg-white border-[#DFC98E] text-[#12261E] hover:border-[#0F4C3A]',
                     ].join(' ')}
                   >
                     {preset} Jiwa
@@ -260,13 +255,13 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
                 ))}
               </div>
 
-              <div className="rounded-none border border-[#D4AF37]/35 bg-[#0B2B21] px-3 py-2 flex items-center justify-between font-mono text-xs tabular-nums">
-                <span className="text-[#B8C7BF]">
+              <div className="rounded-none border border-[#DFC98E] bg-white px-3 py-2 flex items-center justify-between font-mono text-xs tabular-nums">
+                <span className="text-[#4B6359]">
                   {category === 'fitrah_uang'
                     ? `${jiwaCount} × ${formatRupiah(uangPerJiwa)}`
                     : `${jiwaCount} × ${formatKg(berasPerJiwa)}`}
                 </span>
-                <span className="font-semibold text-[#E5C76B]">
+                <span className="font-bold text-[#0F4C3A]">
                   ={' '}
                   {category === 'fitrah_uang'
                     ? formatRupiah(calculated.zakatUangAmount)
@@ -299,11 +294,11 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
                 />
               </div>
 
-              <div className="rounded-none border border-[#D4AF37]/35 bg-[#0B2B21] px-3 py-2 flex items-center justify-between font-mono text-xs tabular-nums">
-                <span className="text-[#B8C7BF]">
+              <div className="rounded-none border border-[#DFC98E] bg-white px-3 py-2 flex items-center justify-between font-mono text-xs tabular-nums">
+                <span className="text-[#4B6359]">
                   {fidyahDays} hari × {formatRupiah(fidyahRate)}
                 </span>
-                <span className="font-semibold text-[#E5C76B]">
+                <span className="font-bold text-[#0F4C3A]">
                   = {formatRupiah(calculated.zakatUangAmount)}
                 </span>
               </div>
@@ -332,8 +327,8 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
                     className={[
                       'rounded-none border py-1.5 text-[11px] font-mono tabular-nums cursor-pointer transition-colors',
                       manualZakatMaal === amount
-                        ? 'bg-[#D4AF37]/20 border-[#E5C76B] text-[#E5C76B] font-semibold'
-                        : 'bg-[#0B2B21] border-[#D4AF37]/25 text-[#B8C7BF] hover:border-[#D4AF37]/60',
+                        ? 'bg-[#0F4C3A] border-[#0F4C3A] text-white font-semibold'
+                        : 'bg-white border-[#DFC98E] text-[#12261E] hover:border-[#0F4C3A]',
                     ].join(' ')}
                   >
                     {formatRupiah(amount)}
@@ -343,7 +338,7 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
             </div>
           )}
 
-          <div className="space-y-2 pt-1 border-t border-[#D4AF37]/20">
+          <div className="space-y-2 pt-2 border-t border-[#DFC98E]/70">
             <Input
               id="infak-amount"
               label={
@@ -375,8 +370,8 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
                   className={[
                     'rounded-none border py-1.5 px-1 text-[10px] font-mono tabular-nums cursor-pointer transition-colors truncate',
                     infakAmount === amount
-                      ? 'bg-[#D4AF37]/20 border-[#E5C76B] text-[#E5C76B] font-semibold'
-                      : 'bg-[#0B2B21] border-[#D4AF37]/25 text-[#B8C7BF] hover:border-[#D4AF37]/60',
+                      ? 'bg-[#0F4C3A] border-[#0F4C3A] text-white font-semibold'
+                      : 'bg-white border-[#DFC98E] text-[#12261E] hover:border-[#0F4C3A]',
                   ].join(' ')}
                 >
                   {amount === 0 ? 'Rp 0' : `${amount / 1000}rb`}
@@ -387,10 +382,10 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
         </Card>
 
         <Card className="p-4 space-y-2">
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#B8C7BF]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#4B6359]">
             Metode Bayar
           </p>
-          <div className="grid grid-cols-3 border border-[#D4AF37]/35 bg-[#113B2E]">
+          <div className="grid grid-cols-3 border border-[#DFC98E] bg-white">
             {PAYMENT_METHODS.map((method) => {
               const active = paymentMethod === method;
               return (
@@ -399,10 +394,10 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
                   type="button"
                   onClick={() => setPaymentMethod(method)}
                   className={[
-                    'rounded-none py-2.5 text-xs font-semibold border-r last:border-r-0 border-[#D4AF37]/25 transition-colors cursor-pointer',
+                    'rounded-none py-2.5 text-xs font-semibold border-r last:border-r-0 border-[#DFC98E] transition-colors cursor-pointer',
                     active
-                      ? 'bg-[#D4AF37] text-[#0B2B21]'
-                      : 'text-[#B8C7BF] hover:bg-[#194537]',
+                      ? 'bg-[#0F4C3A] text-white'
+                      : 'text-[#4B6359] hover:bg-[#FDFBF5]',
                   ].join(' ')}
                 >
                   {method}
@@ -412,27 +407,27 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
           </div>
         </Card>
 
-        <Card accent className="p-4 bg-[#113B2E] space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#B8C7BF]">
-            <span>Ringkasan Setoran</span>
+        <Card accent className="p-4 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#4B6359]">
+            <span className="font-medium">Total Pembayaran</span>
             <div className="flex items-center gap-1.5">
               <Badge variant="emerald">{paymentMethod}</Badge>
               <Badge variant="gold">LUNAS</Badge>
             </div>
           </div>
 
-          <div className="border-t border-[#D4AF37]/35 pt-2 flex items-baseline justify-between gap-2 tabular-nums">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#B8C7BF]">
+          <div className="border-t border-[#DFC98E] pt-2 flex items-baseline justify-between gap-2 tabular-nums">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4B6359]">
               TOTAL BAYAR
             </span>
             <div className="text-right">
-              <p className="text-2xl font-bold text-[#E5C76B]">
+              <p className="text-2xl font-bold text-[#0F4C3A]">
                 {calculated.totalUang > 0
                   ? formatRupiah(calculated.totalUang)
                   : formatKg(calculated.zakatBerasKg)}
               </p>
               {calculated.totalUang > 0 && calculated.zakatBerasKg > 0 && (
-                <p className="text-xs font-semibold text-[#F4F1E8]">
+                <p className="text-xs font-semibold text-[#12261E]">
                   + {formatKg(calculated.zakatBerasKg)}
                 </p>
               )}
@@ -443,19 +438,83 @@ export default function QuickZisFormScreen({ masjid, masjids = [], rates }) {
         {(clientError || serverError) && (
           <div
             role="alert"
-            className="rounded-none border border-[#D9534F]/70 bg-[#2C1616] px-3 py-2 text-xs text-[#F2B8B5]"
+            className="rounded-none border border-[#E6B3B1] bg-[#FDF0F0] px-3 py-2 text-xs text-[#A8322E]"
           >
             {clientError || serverError}
           </div>
         )}
 
-        <Button type="submit" variant="gold" fullWidth disabled={submitting}>
+        <Button type="submit" variant="emerald" fullWidth disabled={submitting}>
           <Printer className="h-4 w-4" />
           <span>
             {submitting ? 'Menyimpan...' : 'Simpan & Cetak Struk (58mm)'}
           </span>
         </Button>
+
+        <Button
+          type="button"
+          variant="outline"
+          fullWidth
+          onClick={() => setPrayerModalOpen(true)}
+        >
+          <BookOpen className="h-4 w-4" />
+          <span>Tuntun Doa/Niat Zakat Fitrah</span>
+        </Button>
       </form>
+
+      <Modal
+        open={prayerModalOpen}
+        onClose={() => setPrayerModalOpen(false)}
+        title="Tuntunan Niat & Doa Zakat Fitrah"
+        subtitle="Panduan bacaan untuk Muzakki dan Amil"
+      >
+        <div className="space-y-3 text-xs leading-relaxed text-[#12261E]">
+          <Card className="p-3.5 space-y-1.5 bg-white">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F4C3A]">
+              1. Niat Zakat Fitrah (Untuk Diri Sendiri)
+            </p>
+            <p className="text-right text-base font-serif leading-loose text-[#12261E]" dir="rtl">
+              نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنْ نَفْسِيْ فَرْضًا لِلّٰهِ تَعَالَى
+            </p>
+            <p className="italic text-[#4B6359]">
+              &ldquo;Nawaitu an ukhrija zakaatal fithri &lsquo;an nafsii fardhan lillaahi ta&lsquo;aalaa.&rdquo;
+            </p>
+            <p className="text-[11px] text-[#6F857B]">
+              Artinya: Aku niat mengeluarkan zakat fitrah untuk diriku sendiri, fardhu karena Allah Ta&lsquo;ala.
+            </p>
+          </Card>
+
+          <Card className="p-3.5 space-y-1.5 bg-white">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F4C3A]">
+              2. Niat Zakat Fitrah (Diri Sendiri &amp; Keluarga)
+            </p>
+            <p className="text-right text-base font-serif leading-loose text-[#12261E]" dir="rtl">
+              نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنِّيْ وَعَنْ جَمِيْعِ مَا يَلْزَمُنِيْ نَفَقَاتُهُمْ شَرْعًا فَرْضًا لِلّٰهِ تَعَالَى
+            </p>
+            <p className="italic text-[#4B6359]">
+              &ldquo;Nawaitu an ukhrija zakaatal fithri &lsquo;annii wa &lsquo;an jamii&lsquo;i maa yalzamunii nafaqaatuhum syar&lsquo;an fardhan lillaahi ta&lsquo;aalaa.&rdquo;
+            </p>
+            <p className="text-[11px] text-[#6F857B]">
+              Artinya: Aku niat mengeluarkan zakat fitrah untuk diriku dan seluruh orang yang nafkahnya menjadi tanggunganku, fardhu karena Allah Ta&lsquo;ala.
+            </p>
+          </Card>
+
+          <Card className="p-3.5 space-y-1.5 bg-[#FDFBF5]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#8C6812]">
+              3. Doa Amil Saat Menerima Zakat
+            </p>
+            <p className="text-right text-base font-serif leading-loose text-[#12261E]" dir="rtl">
+              آجَرَكَ اللّٰهُ فِيْمَا أَعْطَيْتَ وَبَارَكَ فِيْمَا أَبْقَيْتَ وَجَعَلَهُ لَكَ طَهُوْرًا
+            </p>
+            <p className="italic text-[#4B6359]">
+              &ldquo;Aajaraka-llaahu fiimaa a&lsquo;thaita, wa baaraka fiimaa abqaita, wa ja&lsquo;alahu laka thahuuraa.&rdquo;
+            </p>
+            <p className="text-[11px] text-[#6F857B]">
+              Artinya: Semoga Allah memberikan pahala atas apa yang engkau berikan, memberkahi harta yang masih ada, dan menjadikannya sebagai pembersih bagimu.
+            </p>
+          </Card>
+        </div>
+      </Modal>
 
       <Modal
         open={Boolean(receiptModalTx)}

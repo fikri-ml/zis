@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
-    <meta name="theme-color" content="#0B2B21" />
+    <meta name="theme-color" content="#0F4C3A" />
     <title inertia>{{ config('app.name', 'ZIS Digital Multi-Masjid') }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
     @vite(['resources/css/zis-mobile.css', 'resources/js/app.jsx'])
     @inertiaHead
   </head>
-  <body class="bg-[#081F18] text-[#F4F1E8] antialiased">
+  <body class="bg-[#EDEBE3] text-[#12261E] antialiased">
     @inertia
   </body>
 </html>

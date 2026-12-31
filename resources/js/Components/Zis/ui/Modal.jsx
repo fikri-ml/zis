@@ -15,26 +15,26 @@ export function Modal({ open, onClose, title, subtitle, children }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[406px] max-h-[90dvh] flex flex-col rounded-none bg-[#0B2B21] border border-[#D4AF37]/60"
+        className="w-full max-w-[406px] max-h-[90dvh] flex flex-col rounded-none bg-[#F8F7F2] border border-[#DFC98E]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[#D4AF37]/30 bg-[#113B2E] px-4 py-3">
+        <div className="flex items-start justify-between gap-3 border-b border-[#0B3D2E] bg-[#0F4C3A] px-4 py-3">
           <div>
-            <h2 className="text-sm font-semibold tracking-wide text-[#F4F1E8]">{title}</h2>
-            {subtitle && <p className="text-[11px] text-[#B8C7BF] mt-0.5">{subtitle}</p>}
+            <h2 className="text-sm font-semibold tracking-wide text-white">{title}</h2>
+            {subtitle && <p className="text-[11px] text-[#D4E7DF] mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="rounded-none border border-[#D4AF37]/30 bg-[#0B2B21] p-1.5 text-[#B8C7BF] hover:border-[#E5C76B] hover:text-[#E5C76B] cursor-pointer"
+            className="rounded-none border border-white/25 bg-[#0B3D2E] p-1.5 text-white hover:bg-white/15 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

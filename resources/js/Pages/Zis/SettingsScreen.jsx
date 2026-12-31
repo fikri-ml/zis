@@ -188,13 +188,13 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
         <Card className="p-4 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
-              <div className="rounded-none border border-[#D4AF37]/40 bg-[#113B2E] p-2.5 text-[#D4AF37]">
+              <div className="rounded-none border border-[#DFC98E] bg-[#0F4C3A] p-2.5 text-white">
                 <Building2 className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#F4F1E8]">{masjid?.name}</p>
-                <p className="text-xs text-[#B8C7BF] mt-0.5">{masjid?.address}</p>
-                <p className="text-[11px] text-[#7F9A8E] mt-1">
+                <p className="text-sm font-semibold text-[#12261E]">{masjid?.name}</p>
+                <p className="text-xs text-[#4B6359] mt-0.5">{masjid?.address}</p>
+                <p className="text-[11px] text-[#6F857B] mt-1">
                   Amil Aktif: {masjid?.amilName}
                 </p>
               </div>
@@ -210,11 +210,11 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
         <Card className="p-4">
           <form onSubmit={handleSaveTariff} className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#E5C76B]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#0F4C3A]">
                 Tarif Default Masjid
               </h2>
               {tariffSaved && (
-                <span className="inline-flex items-center gap-1 text-[11px] text-[#3DD68C]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#16A34A]">
                   <Check className="h-3.5 w-3.5" />
                   Tersimpan
                 </span>
@@ -246,7 +246,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Default</span>
               </Button>
-              <Button type="submit" variant="gold">
+              <Button type="submit" variant="emerald">
                 <span>Simpan Tarif</span>
               </Button>
             </div>
@@ -257,13 +257,13 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
           <form onSubmit={handleSaveReceiptConfig} className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-[#D4AF37]" />
-                <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#E5C76B]">
+                <FileText className="h-4 w-4 text-[#8C6812]" />
+                <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#0F4C3A]">
                   Header &amp; Footer Struk (58mm)
                 </h2>
               </div>
               {receiptSaved && (
-                <span className="inline-flex items-center gap-1 text-[11px] text-[#3DD68C]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#16A34A]">
                   <Check className="h-3.5 w-3.5" />
                   Tersimpan
                 </span>
@@ -287,7 +287,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
             <div className="space-y-1.5">
               <label
                 htmlFor="receipt-footer-dua"
-                className="block text-[11px] font-medium uppercase tracking-[0.08em] text-[#B8C7BF]"
+                className="block text-[11px] font-medium uppercase tracking-[0.08em] text-[#4B6359]"
               >
                 Doa Penutup Struk
               </label>
@@ -296,7 +296,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
                 rows={2}
                 value={footerDua}
                 onChange={(e) => setFooterDua(e.target.value)}
-                className="w-full rounded-none bg-[#113B2E] border border-[#D4AF37]/35 px-3 py-2 text-xs text-[#F4F1E8] placeholder:text-[#7F9A8E] focus:outline-none focus:border-[#E5C76B]"
+                className="w-full rounded-none bg-white border border-[#C8B98E] px-3 py-2 text-xs text-[#12261E] placeholder:text-[#8A9A92] focus:outline-none focus:border-[#0F4C3A]"
               />
             </div>
 
@@ -307,16 +307,16 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
               onChange={(e) => setFooterNote(e.target.value)}
             />
 
-            <div className="rounded-none border border-[#D4AF37]/50 bg-[#F7F5EE] p-3 font-mono text-[10px] text-[#18211D] text-center space-y-1">
-              <p className="font-bold uppercase">{headerTitle}</p>
+            <div className="rounded-none border border-[#DFC98E] bg-white p-3 font-mono text-[10px] text-[#12261E] text-center space-y-1">
+              <p className="font-bold uppercase text-[#0F4C3A]">{headerTitle}</p>
               <p className="uppercase">{headerSubtitle}</p>
-              <div className="border-t border-dashed border-[#18211D]/35 my-1.5 pt-1.5">
-                <p className="italic line-clamp-2">&ldquo;{footerDua}&rdquo;</p>
+              <div className="border-t border-dashed border-[#12261E]/30 my-1.5 pt-1.5">
+                <p className="italic line-clamp-2 text-[#4B6359]">&ldquo;{footerDua}&rdquo;</p>
                 <p className="font-semibold mt-0.5">{footerNote}</p>
               </div>
             </div>
 
-            <Button type="submit" variant="gold" fullWidth>
+            <Button type="submit" variant="emerald" fullWidth>
               Simpan Header &amp; Footer Struk
             </Button>
           </form>
@@ -325,14 +325,14 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
         <Card className="p-4 space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-start gap-3">
-              <div className="rounded-none border border-[#D4AF37]/40 bg-[#113B2E] p-2.5 text-[#D4AF37]">
+              <div className="rounded-none border border-[#DFC98E] bg-[#E8F3EE] p-2.5 text-[#0F4C3A]">
                 <Printer className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#F4F1E8]">
+                <p className="text-sm font-semibold text-[#12261E]">
                   Printer Thermal {masjid?.printer?.paperWidthMm ?? 58}mm
                 </p>
-                <p className="font-mono text-xs text-[#B8C7BF] mt-0.5">
+                <p className="font-mono text-xs text-[#4B6359] mt-0.5">
                   {masjid?.printer?.deviceName}
                 </p>
               </div>
@@ -355,18 +355,18 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
               className={[
                 'rounded-none border px-3 py-2 text-xs flex items-start gap-2',
                 printerTest.status === 'success'
-                  ? 'border-[#3DD68C]/60 bg-[#0B2B21] text-[#B8F2D4]'
+                  ? 'border-[#0F4C3A]/40 bg-[#E8F3EE] text-[#0F4C3A]'
                   : printerTest.status === 'error'
-                    ? 'border-[#D9534F]/70 bg-[#2C1616] text-[#F2B8B5]'
-                    : 'border-[#D4AF37]/60 bg-[#113B2E] text-[#E5C76B]',
+                    ? 'border-[#E6B3B1] bg-[#FDF0F0] text-[#A8322E]'
+                    : 'border-[#DFC98E] bg-[#FDF6E3] text-[#8C6812]',
               ].join(' ')}
             >
               {printerTest.status === 'success' ? (
-                <Check className="h-4 w-4 shrink-0 mt-0.5 text-[#3DD68C]" />
+                <Check className="h-4 w-4 shrink-0 mt-0.5 text-[#16A34A]" />
               ) : printerTest.status === 'error' ? (
-                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-[#D9534F]" />
+                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-[#DC2626]" />
               ) : (
-                <Printer className="h-4 w-4 shrink-0 mt-0.5 text-[#D4AF37]" />
+                <Printer className="h-4 w-4 shrink-0 mt-0.5 text-[#8C6812]" />
               )}
               <span>{printerTest.message}</span>
             </div>
@@ -374,7 +374,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
 
           <div className="grid grid-cols-1 gap-2">
             <Button
-              variant={masjid?.printer?.connected ? 'outline' : 'gold'}
+              variant={masjid?.printer?.connected ? 'outline' : 'emerald'}
               fullWidth
               onClick={handleTogglePrinter}
             >
@@ -389,7 +389,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
               onClick={handleTestPrinter}
               disabled={printerTest.status === 'testing'}
             >
-              <Printer className="h-4 w-4 text-[#D4AF37]" />
+              <Printer className="h-4 w-4 text-[#0F4C3A]" />
               <span>Tes Koneksi &amp; Cetak Uji (58mm)</span>
             </Button>
           </div>

@@ -5,34 +5,35 @@
 @source '../js/Layouts/ZisMobileLayout.jsx';
 
 :root {
-  --zis-bg-canvas: #081F18;
-  --zis-bg-primary: #0B2B21;
-  --zis-bg-secondary: #113B2E;
-  --zis-surface-card: #14382C;
-  --zis-surface-card-hover: #194537;
-  --zis-surface-receipt: #F7F5EE;
-  --zis-receipt-ink: #18211D;
+  --zis-bg-canvas: #EDEBE3;
+  --zis-bg-primary: #F8F7F2;
+  --zis-bg-header: #0F4C3A;
+  --zis-bg-header-dark: #0B3D2E;
+  --zis-surface-card: #FDFBF5;
+  --zis-surface-card-hover: #F5EFE0;
+  --zis-surface-receipt: #FFFFFF;
+  --zis-receipt-ink: #12261E;
   --zis-gold-primary: #D4AF37;
-  --zis-gold-light: #E5C76B;
-  --zis-gold-border: rgba(212, 175, 55, 0.30);
-  --zis-gold-border-strong: rgba(212, 175, 55, 0.65);
-  --zis-text-primary: #F4F1E8;
-  --zis-text-secondary: #B8C7BF;
-  --zis-text-muted: #7F9A8E;
+  --zis-gold-light: #DFC98E;
+  --zis-gold-border: #DFC98E;
+  --zis-gold-border-strong: #D4AF37;
+  --zis-text-primary: #12261E;
+  --zis-text-secondary: #4B6359;
+  --zis-text-muted: #6F857B;
   --zis-radius: 0px;
 }
 
 @theme {
-  --color-emerald-canvas: #081F18;
-  --color-emerald-deep: #0B2B21;
-  --color-emerald-mid: #113B2E;
-  --color-emerald-card: #14382C;
-  --color-emerald-card-hover: #194537;
-  --color-receipt-paper: #F7F5EE;
-  --color-receipt-ink: #18211D;
+  --color-emerald-canvas: #EDEBE3;
+  --color-emerald-deep: #0F4C3A;
+  --color-emerald-mid: #0B3D2E;
+  --color-emerald-card: #FDFBF5;
+  --color-emerald-card-hover: #F5EFE0;
+  --color-receipt-paper: #FFFFFF;
+  --color-receipt-ink: #12261E;
   --color-gold: #D4AF37;
-  --color-gold-light: #E5C76B;
-  --color-ivory: #F4F1E8;
+  --color-gold-light: #DFC98E;
+  --color-ivory: #FDFBF5;
 
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
@@ -63,11 +64,11 @@
   height: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #081F18;
+  background: #EDEBE3;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.35);
+  background: #C8B98E;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.65);
+  background: #0F4C3A;
 }

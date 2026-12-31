@@ -32,20 +32,20 @@ export function MasjidSwitcherModal({
               className={[
                 'w-full text-left rounded-none border p-3.5 transition-colors cursor-pointer',
                 isActive
-                  ? 'bg-[#14382C] border-[#D4AF37]'
-                  : 'bg-[#113B2E]/80 border-[#D4AF37]/25 hover:bg-[#14382C] hover:border-[#D4AF37]/60',
+                  ? 'bg-[#E8F3EE] border-[#0F4C3A]'
+                  : 'bg-white border-[#DFC98E] hover:bg-[#FDFBF5] hover:border-[#C49B2C]',
               ].join(' ')}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-semibold text-[#F4F1E8]">{masjid.name}</p>
-                  <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#B8C7BF]">
-                    <MapPin className="h-3 w-3 text-[#D4AF37]" />
+                  <p className="text-sm font-semibold text-[#12261E]">{masjid.name}</p>
+                  <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#4B6359]">
+                    <MapPin className="h-3 w-3 text-[#8C6812]" />
                     <span>{masjid.city}</span>
                   </p>
                 </div>
                 {isActive ? (
-                  <Badge variant="gold">
+                  <Badge variant="emerald">
                     <Check className="h-3 w-3" />
                     Aktif
                   </Badge>
@@ -54,21 +54,21 @@ export function MasjidSwitcherModal({
                 )}
               </div>
 
-              <div className="mt-2.5 border-t border-[#D4AF37]/20 pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#B8C7BF] tabular-nums">
+              <div className="mt-2.5 border-t border-[#DFC98E]/60 pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4B6359] tabular-nums">
                 <span className="inline-flex items-center gap-1">
                   <Printer
                     className={[
                       'h-3 w-3',
-                      masjid.printer?.connected ? 'text-[#3DD68C]' : 'text-[#D9534F]',
+                      masjid.printer?.connected ? 'text-[#16A34A]' : 'text-[#DC2626]',
                     ].join(' ')}
                   />
                   {masjid.printer?.connected ? 'Printer Terhubung' : 'Printer Terputus'}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Users className="h-3 w-3 text-[#D4AF37]" />
+                  <Users className="h-3 w-3 text-[#8C6812]" />
                   Target {masjid.mustahikTarget?.targetKK ?? 0} KK
                 </span>
-                <span className="text-[#E5C76B]">
+                <span className="font-medium text-[#8C6812]">
                   {formatRupiah(masjid.tariff?.fitrahUangPerJiwa)} ·{' '}
                   {formatKg(masjid.tariff?.fitrahBerasKgPerJiwa)}
                 </span>
