@@ -47,14 +47,62 @@ function delay(ms) {
   });
 }
 
+function itemShortLabel(category) {
+  switch (category) {
+    case 'fitrah_uang':
+      return 'Fitrah Uang';
+    case 'fitrah_beras':
+      return 'Fitrah Beras';
+    case 'infak_sedekah':
+      return 'Infak/Sedekah';
+    case 'fidyah':
+      return 'Fidyah';
+    case 'zakat_maal':
+      return 'Zakat Maal';
+    default:
+      return category;
+  }
+}
+
+export function resolveReceiptItems(transaction) {
+  if (Array.isArray(transaction?.items) && transaction.items.length > 0) {
+    return transaction.items;
+  }
+
+  const fallback = [];
+  if (Number(transaction?.zakatUangAmount ?? 0) > 0) {
+    fallback.push({
+      id: 'legacy-zakat-uang',
+      category: transaction.category === 'multi_item' ? 'fitrah_uang' : transaction.category,
+      jiwaCount: Number(transaction.jiwaCount ?? 0),
+      amountUang: Number(transaction.zakatUangAmount),
+      amountBerasKg: 0,
+    });
+  }
+  if (Number(transaction?.zakatBerasKg ?? 0) > 0) {
+    fallback.push({
+      id: 'legacy-zakat-beras',
+      category: 'fitrah_beras',
+      jiwaCount: Number(transaction.jiwaCount ?? 0),
+      amountUang: 0,
+      amountBerasKg: Number(transaction.zakatBerasKg),
+    });
+  }
+  if (Number(transaction?.infakAmount ?? 0) > 0) {
+    fallback.push({
+      id: 'legacy-infak',
+      category: 'infak_sedekah',
+      jiwaCount: 0,
+      amountUang: Number(transaction.infakAmount),
+      amountBerasKg: 0,
+    });
+  }
+  return fallback;
+}
+
 export function formatThermalEscPosText(masjid, transaction, options = {}) {
   const divider = '--------------------------------';
-  const zakatLabel =
-    transaction.category === 'zakat_maal'
-      ? 'Zakat Maal'
-      : transaction.category === 'fidyah'
-        ? 'Fidyah'
-        : 'Zakat Fitrah';
+  const items = resolveReceiptItems(transaction);
 
   const headerTitle =
     masjid?.receiptConfig?.headerTitle || `PANITIA ZIS RAMADHAN ${masjid.hijriYear}`;
@@ -87,29 +135,37 @@ export function formatThermalEscPosText(masjid, transaction, options = {}) {
   );
 
   if (transaction.jiwaCount > 0) {
-    lines.push(`Jumlah : ${transaction.jiwaCount} Jiwa`);
+    lines.push(`Jiwa   : ${transaction.jiwaCount} Jiwa`);
   }
 
   lines.push(`Metode : ${transaction.paymentMethod}`, divider);
 
-  if (transaction.zakatUangAmount > 0) {
-    lines.push(padRow(zakatLabel, formatRp(transaction.zakatUangAmount)));
-  }
-  if (transaction.zakatBerasKg > 0) {
-    lines.push(padRow('Zakat Beras', formatKgValue(transaction.zakatBerasKg)));
-  }
-  if (transaction.infakAmount > 0) {
-    lines.push(padRow('Infak/Sedekah', formatRp(transaction.infakAmount)));
-  }
+  items.forEach((item) => {
+    const suffix =
+      item.jiwaCount > 0
+        ? item.category === 'fidyah'
+          ? ` (${item.jiwaCount}h)`
+          : ` (${item.jiwaCount}j)`
+        : '';
+    const left = `${itemShortLabel(item.category)}${suffix}`;
+    const right =
+      Number(item.amountUang ?? 0) > 0
+        ? formatRp(item.amountUang)
+        : formatKgValue(item.amountBerasKg);
+    lines.push(padRow(left, right));
+  });
 
-  const totalText =
-    transaction.totalUang > 0
-      ? formatRp(transaction.totalUang)
-      : formatKgValue(transaction.zakatBerasKg);
+  const hasUang = Number(transaction.totalUang ?? 0) > 0;
+  const hasBeras = Number(transaction.zakatBerasKg ?? 0) > 0;
 
+  lines.push(divider);
+  if (hasUang) {
+    lines.push(padRow('TOTAL UANG', formatRp(transaction.totalUang)));
+  }
+  if (hasBeras) {
+    lines.push(padRow('TOTAL BERAS', formatKgValue(transaction.zakatBerasKg)));
+  }
   lines.push(
-    divider,
-    padRow('TOTAL', totalText),
     padRow('STATUS', `[${transaction.status}]`),
     divider,
     footerDua,
@@ -180,12 +236,7 @@ export async function printRawBtFallback(masjid, transaction, options = {}) {
 }
 
 export function buildWhatsAppReceiptUrl(masjid, transaction) {
-  const zakatLabel =
-    transaction.category === 'zakat_maal'
-      ? 'Zakat Maal'
-      : transaction.category === 'fidyah'
-        ? 'Fidyah'
-        : 'Zakat Fitrah';
+  const items = resolveReceiptItems(transaction);
 
   const headerTitle =
     masjid?.receiptConfig?.headerTitle || `KUITANSI ZIS RAMADHAN ${masjid.hijriYear}`;
@@ -193,6 +244,26 @@ export function buildWhatsAppReceiptUrl(masjid, transaction) {
     masjid?.receiptConfig?.headerSubtitle || `${masjid.name} (${masjid.city})`;
   const footerNote =
     masjid?.receiptConfig?.footerNote || 'Jazakumullahu Khairan Katsiran.';
+
+  const itemLines = items.map((item) => {
+    const suffix =
+      item.jiwaCount > 0
+        ? item.category === 'fidyah'
+          ? ` (${item.jiwaCount} hari)`
+          : ` (${item.jiwaCount} jiwa)`
+        : '';
+    const amountText =
+      Number(item.amountUang ?? 0) > 0
+        ? formatRp(item.amountUang)
+        : formatKgValue(item.amountBerasKg);
+    return `- ${itemShortLabel(item.category)}${suffix}: ${amountText}`;
+  });
+
+  const hasUang = Number(transaction.totalUang ?? 0) > 0;
+  const hasBeras = Number(transaction.zakatBerasKg ?? 0) > 0;
+  const totalParts = [];
+  if (hasUang) totalParts.push(formatRp(transaction.totalUang));
+  if (hasBeras) totalParts.push(formatKgValue(transaction.zakatBerasKg));
 
   const messageLines = [
     `*${headerTitle}*`,
@@ -202,23 +273,11 @@ export function buildWhatsAppReceiptUrl(masjid, transaction) {
     `Muzakki: ${transaction.muzakkiName}${
       transaction.jiwaCount > 0 ? ` (${transaction.jiwaCount} Jiwa)` : ''
     }`,
-    transaction.zakatUangAmount > 0
-      ? `${zakatLabel}: ${formatRp(transaction.zakatUangAmount)}`
-      : null,
-    transaction.zakatBerasKg > 0
-      ? `Zakat Beras: ${formatKgValue(transaction.zakatBerasKg)}`
-      : null,
-    transaction.infakAmount > 0
-      ? `Infak / Sedekah: ${formatRp(transaction.infakAmount)}`
-      : null,
-    `TOTAL: ${
-      transaction.totalUang > 0
-        ? formatRp(transaction.totalUang)
-        : formatKgValue(transaction.zakatBerasKg)
-    } (${transaction.status})`,
+    ...itemLines,
+    `TOTAL: ${totalParts.join(' + ')} (${transaction.status})`,
     '',
     `_${footerNote}_`,
-  ].filter((line) => line !== null);
+  ];
 
   const message = messageLines.join('\n');
   const rawDigits = String(transaction.phone || '').replace(/\D/g, '');

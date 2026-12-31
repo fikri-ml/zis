@@ -10,6 +10,7 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/css/zis-mobile.css',
                 'resources/js/app.jsx',
+                'resources/js/zis-mobile.jsx',
             ],
             refresh: true,
         }),

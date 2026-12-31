@@ -34,6 +34,8 @@ export function getCategoryLabel(category) {
       return 'Fidyah';
     case 'zakat_maal':
       return 'Zakat Maal';
+    case 'multi_item':
+      return 'Multi-Item ZIS';
     default:
       return category;
   }

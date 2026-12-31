@@ -11,6 +11,7 @@ import {
   buildWhatsAppReceiptUrl,
   printRawBtFallback,
   printWebBluetooth,
+  resolveReceiptItems,
 } from '../../../Services/printAdapter';
 import { formatKg, formatRupiah, formatShortDate, getCategoryLabel } from '../../../Utils/zisFormat';
 import { Button } from '../ui/Button';
@@ -99,12 +100,7 @@ export function ThermalReceipt58mm({
     window.setTimeout(() => setWaFeedback(null), 2500);
   };
 
-  const zakatItemLabel =
-    transaction.category === 'zakat_maal'
-      ? 'Zakat Maal:'
-      : transaction.category === 'fidyah'
-        ? 'Fidyah:'
-        : 'Zakat Fitrah:';
+  const receiptItems = resolveReceiptItems(transaction);
 
   return (
     <div className="space-y-3">
@@ -159,24 +155,23 @@ export function ThermalReceipt58mm({
         </div>
 
         <div className="py-2.5 border-b border-dashed border-[#12261E]/35 space-y-1.5 tabular-nums">
-          {transaction.zakatUangAmount > 0 && (
-            <div className="flex items-center justify-between gap-2">
-              <span>{zakatItemLabel}</span>
-              <span className="font-medium">{formatRupiah(transaction.zakatUangAmount)}</span>
+          {receiptItems.map((item, idx) => (
+            <div key={item.id ?? idx} className="flex items-center justify-between gap-2">
+              <span className="truncate">
+                {getCategoryLabel(item.category)}
+                {item.jiwaCount > 0
+                  ? item.category === 'fidyah'
+                    ? ` (${item.jiwaCount}h)`
+                    : ` (${item.jiwaCount}j)`
+                  : ''}
+              </span>
+              <span className="font-medium shrink-0">
+                {Number(item.amountUang ?? 0) > 0
+                  ? formatRupiah(item.amountUang)
+                  : formatKg(item.amountBerasKg)}
+              </span>
             </div>
-          )}
-          {transaction.zakatBerasKg > 0 && (
-            <div className="flex items-center justify-between gap-2">
-              <span>Zakat Beras:</span>
-              <span className="font-medium">{formatKg(transaction.zakatBerasKg)}</span>
-            </div>
-          )}
-          {transaction.infakAmount > 0 && (
-            <div className="flex items-center justify-between gap-2">
-              <span>Infak / Sedekah:</span>
-              <span className="font-medium">{formatRupiah(transaction.infakAmount)}</span>
-            </div>
-          )}
+          ))}
         </div>
 
         <div className="pt-2.5 flex items-center justify-between gap-2 tabular-nums">

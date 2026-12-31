@@ -31,12 +31,18 @@ export default function ReceiptScreen({
 }) {
   const [query, setQuery] = useState(filters.q ?? '');
   const [categoryFilter, setCategoryFilter] = useState(filters.category ?? 'all');
+  const [selectedTxId, setSelectedTxId] = useState(null);
   const [modalState, setModalState] = useState(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return transactions.filter((tx) => {
-      if (categoryFilter !== 'all' && tx.category !== categoryFilter) return false;
+      if (categoryFilter !== 'all') {
+        const matchesHeader = tx.category === categoryFilter;
+        const matchesItem =
+          Array.isArray(tx.items) && tx.items.some((item) => item.category === categoryFilter);
+        if (!matchesHeader && !matchesItem) return false;
+      }
       if (!q) return true;
       return (
         tx.muzakkiName.toLowerCase().includes(q) ||
@@ -56,10 +62,16 @@ export default function ReceiptScreen({
     );
   }, [filtered]);
 
+  const previewTx = useMemo(
+    () => filtered.find((tx) => tx.id === selectedTxId) ?? filtered[0] ?? null,
+    [filtered, selectedTxId]
+  );
+
   const handleOpenReceipt = (tx, options = { isReprint: false, autoPrint: false }) => {
+    setSelectedTxId(tx.id);
     if (options.isReprint) {
       router.post(
-        `/zis/transactions/${tx.id}/reprint`,
+        `/transactions/${tx.id}/reprint`,
         {},
         { preserveScroll: true, preserveState: true }
       );
@@ -129,12 +141,12 @@ export default function ReceiptScreen({
           })}
         </div>
 
-        {filtered.length > 0 && (
+        {previewTx && (
           <div className="space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4B6359]">
-              Preview Struk Digital 58mm
+              Preview Struk Digital 58mm · {previewTx.receiptNo}
             </p>
-            <ThermalReceipt58mm masjid={masjid} transaction={filtered[0]} />
+            <ThermalReceipt58mm masjid={masjid} transaction={previewTx} />
           </div>
         )}
 
@@ -147,8 +159,18 @@ export default function ReceiptScreen({
               </p>
             </Card>
           ) : (
-            filtered.map((tx) => (
-              <Card key={tx.id} className="overflow-hidden bg-white">
+            filtered.map((tx) => {
+              const isSelected = previewTx?.id === tx.id;
+              return (
+              <Card
+                key={tx.id}
+                interactive
+                onClick={() => setSelectedTxId(tx.id)}
+                className={[
+                  'overflow-hidden bg-white',
+                  isSelected ? 'border-[#0F4C3A] ring-1 ring-[#0F4C3A]' : '',
+                ].join(' ')}
+              >
                 <div className="p-3.5 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -157,6 +179,7 @@ export default function ReceiptScreen({
                       </p>
                       <p className="mt-0.5 text-[11px] text-[#4B6359]">
                         {getCategoryLabel(tx.category)}
+                        {tx.items?.length > 1 ? ` (${tx.items.length} item)` : ''}
                         {tx.jiwaCount > 0 ? ` · ${tx.jiwaCount} Jiwa` : ''}
                       </p>
                     </div>
@@ -172,14 +195,16 @@ export default function ReceiptScreen({
                       {tx.receiptNo} · {formatShortDate(tx.createdAt)}
                     </span>
                     <span className="font-bold text-[#0F4C3A]">
-                      {tx.totalUang > 0
-                        ? formatRupiah(tx.totalUang)
-                        : formatKg(tx.zakatBerasKg)}
+                      {tx.totalUang > 0 ? formatRupiah(tx.totalUang) : formatKg(tx.zakatBerasKg)}
+                      {tx.totalUang > 0 && tx.zakatBerasKg > 0 ? ` + ${formatKg(tx.zakatBerasKg)}` : ''}
                     </span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 border-t border-[#DFC98E] divide-x divide-[#DFC98E] bg-[#FDFBF5]">
+                <div
+                  className="grid grid-cols-2 border-t border-[#DFC98E] divide-x divide-[#DFC98E] bg-[#FDFBF5]"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <button
                     type="button"
                     onClick={() => handleOpenReceipt(tx, { isReprint: false })}
@@ -200,7 +225,8 @@ export default function ReceiptScreen({
                   </button>
                 </div>
               </Card>
-            ))
+              );
+            })
           )}
         </div>
       </div>

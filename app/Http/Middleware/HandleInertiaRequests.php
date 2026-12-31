@@ -3,11 +3,15 @@
 namespace App\Http\Middleware;
 
 use App\Models\Menu;
+use App\Services\Zis\ZisTenantService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
+    public function __construct(
+        private readonly ZisTenantService $zisTenants,
+    ) {}
     /**
      * The root template that's loaded on the first page visit.
      *
@@ -20,13 +24,42 @@ class HandleInertiaRequests extends Middleware
     /**
      * Use isolated mobile Blade layout for / and /zis routes (avoids Metronic CSS collision).
      */
+    protected function isZisRoute(Request $request): bool
+    {
+        return $request->is('/', 'input', 'riwayat', 'pengaturan', 'zis', 'zis/*');
+    }
+
+    /**
+     * Use isolated mobile Blade layout for ZIS routes (avoids Metronic CSS collision).
+     */
     public function rootView(Request $request): string
     {
-        if ($request->is('/', 'input', 'riwayat', 'pengaturan', 'zis', 'zis/*')) {
+        if ($this->isZisRoute($request)) {
             return 'zis-mobile';
         }
 
         return $this->rootView;
+    }
+
+    protected function resolveZisSharedProps(Request $request): ?array
+    {
+        if (! $this->isZisRoute($request)) {
+            return null;
+        }
+
+        $activeMasjid = $request->attributes->get('activeMasjid');
+        $accessibleMasjids = $request->attributes->get('accessibleMasjids');
+
+        if ($activeMasjid && $accessibleMasjids) {
+            return $this->zisTenants->buildSharedProps($activeMasjid, $accessibleMasjids);
+        }
+
+        $context = $this->zisTenants->resolveForRequest($request, allowPublicFallback: true);
+
+        return $this->zisTenants->buildSharedProps(
+            $context['activeMasjid'],
+            $context['accessibleMasjids']
+        );
     }
 
     /**
@@ -73,6 +106,7 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn () => $request->session()->get('error'),
                 'lastTransaction' => fn () => $request->session()->get('lastTransaction'),
             ],
+            'zis' => fn () => $this->resolveZisSharedProps($request),
         ];
     }
 

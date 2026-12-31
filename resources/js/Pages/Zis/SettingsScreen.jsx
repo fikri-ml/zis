@@ -65,7 +65,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
   const handleSaveTariff = (e) => {
     e.preventDefault();
     router.put(
-      '/zis/settings/rates',
+      '/settings/rates',
       {
         fitrahUangPerJiwa: Math.max(0, Number(uangPerJiwa) || DEFAULT_UANG),
         fitrahBerasKgPerJiwa: Math.max(0.5, Number(berasKgPerJiwa) || DEFAULT_BERAS),
@@ -84,7 +84,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
     setUangPerJiwa(DEFAULT_UANG);
     setBerasKgPerJiwa(DEFAULT_BERAS);
     router.put(
-      '/zis/settings/rates',
+      '/settings/rates',
       {
         fitrahUangPerJiwa: DEFAULT_UANG,
         fitrahBerasKgPerJiwa: DEFAULT_BERAS,
@@ -102,7 +102,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
   const handleSaveReceiptConfig = (e) => {
     e.preventDefault();
     router.put(
-      '/zis/settings/receipt',
+      '/settings/receipt',
       {
         headerTitle: headerTitle.trim(),
         headerSubtitle: headerSubtitle.trim(),
@@ -121,7 +121,7 @@ export default function SettingsScreen({ masjid, masjids = [], rates, printerCon
 
   const handleTogglePrinter = () => {
     router.put(
-      '/zis/settings/printer',
+      '/settings/printer',
       {
         deviceName: deviceName.trim() || 'RPP02N-58mm',
         connected: !masjid?.printer?.connected,

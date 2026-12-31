@@ -12,6 +12,12 @@ class Masjid extends Model
 {
     use HasFactory, HasUlids;
 
+    public const DEFAULT_FITRAH_UANG_PER_JIWA = 45000;
+
+    public const DEFAULT_FITRAH_BERAS_KG_PER_JIWA = 2.5;
+
+    public const DEFAULT_FIDYAH_PER_HARI = 45000;
+
     protected $fillable = [
         'code',
         'name',
@@ -63,6 +69,30 @@ class Masjid extends Model
     {
         return $this->belongsToMany(User::class, 'masjid_user', 'masjid_id', 'user_id')
             ->withTimestamps();
+    }
+
+    public function ratesArray(): array
+    {
+        return [
+            'fitrahUangPerJiwa' => (int) ($this->fitrah_uang_per_jiwa ?: self::DEFAULT_FITRAH_UANG_PER_JIWA),
+            'fitrahBerasKgPerJiwa' => (float) ($this->fitrah_beras_kg_per_jiwa ?: self::DEFAULT_FITRAH_BERAS_KG_PER_JIWA),
+            'fidyahPerHari' => (int) ($this->fidyah_per_hari ?: self::DEFAULT_FIDYAH_PER_HARI),
+            'receiptConfig' => [
+                'headerTitle' => $this->receipt_header_title,
+                'headerSubtitle' => $this->receipt_header_subtitle ?: "{$this->name} · {$this->city}",
+                'footerDua' => $this->receipt_footer_dua ?: "Ajarakallahu fima a'thaita wa baraka laka fima abqaita wa ja'alahu laka thahuran.",
+                'footerNote' => $this->receipt_footer_note,
+            ],
+        ];
+    }
+
+    public function printerConfigArray(): array
+    {
+        return [
+            'connected' => (bool) $this->printer_connected,
+            'deviceName' => $this->printer_device_name,
+            'paperWidthMm' => (int) $this->printer_paper_width_mm,
+        ];
     }
 
     public function toFrontendArray(): array

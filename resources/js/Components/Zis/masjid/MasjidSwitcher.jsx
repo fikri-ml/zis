@@ -16,7 +16,7 @@ export function MasjidSwitcher({
 
   const handleSelectMasjid = (masjidId) => {
     if (masjidId === activeMasjid?.id) return;
-    router.post('/zis/switch-masjid', { masjidId }, { preserveScroll: true });
+    router.post('/switch-masjid', { masjidId }, { preserveScroll: true });
   };
 
   return (

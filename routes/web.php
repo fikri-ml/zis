@@ -9,6 +9,12 @@ Route::get('/', [ZisMobileController::class, 'publicHome'])->name('home');
 Route::get('/input', [ZisMobileController::class, 'publicInput'])->name('zis.public.input');
 Route::get('/riwayat', [ZisMobileController::class, 'publicReceipts'])->name('zis.public.riwayat');
 Route::get('/pengaturan', [ZisMobileController::class, 'publicSettings'])->name('zis.public.pengaturan');
+Route::post('/transactions', [ZisMobileController::class, 'publicStore'])->name('zis.public.transactions.store');
+Route::post('/transactions/{transaction}/reprint', [ZisMobileController::class, 'publicReprint'])->name('zis.public.transactions.reprint');
+Route::put('/settings/rates', [ZisMobileController::class, 'publicUpdateRates'])->name('zis.public.settings.rates');
+Route::put('/settings/receipt', [ZisMobileController::class, 'publicUpdateReceiptConfig'])->name('zis.public.settings.receipt');
+Route::put('/settings/printer', [ZisMobileController::class, 'publicUpdatePrinter'])->name('zis.public.settings.printer');
+Route::post('/switch-masjid', [ZisMobileController::class, 'publicSwitchMasjid'])->name('zis.public.switch-masjid');
 
 Route::prefix('dns-admin')->middleware('auth')->group(function () {
     Route::get('/', function () {

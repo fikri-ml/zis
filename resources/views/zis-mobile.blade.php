@@ -15,7 +15,7 @@
     />
 
     @viteReactRefresh
-    @vite(['resources/css/zis-mobile.css', 'resources/js/app.jsx'])
+    @vite(['resources/css/zis-mobile.css', 'resources/js/zis-mobile.jsx'])
     @inertiaHead
   </head>
   <body class="bg-[#EDEBE3] text-[#12261E] antialiased">
